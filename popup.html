@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 240px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #fff;
+      color: #0f1419;
+    }
+
+    .header {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid #eff3f4;
+    }
+
+    .header h1 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .header p {
+      margin-top: 2px;
+      font-size: 11px;
+      color: #536471;
+    }
+
+    .section {
+      padding: 6px 16px 8px;
+    }
+
+    .section + .section {
+      border-top: 1px solid #eff3f4;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+    }
+
+    .label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .label .hint {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: #536471;
+      margin-top: 1px;
+    }
+
+    .label.sub {
+      font-weight: 400;
+      color: #536471;
+    }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      width: 38px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cfd9de;
+      border-radius: 21px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.18s;
+    }
+
+    input:checked + .slider { background: #1d9bf0; }
+    input:checked + .slider::before { transform: translateX(17px); }
+
+    input:disabled + .slider {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .dimmed {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>cleanX</h1>
+    <p>Filter media from your timeline</p>
+  </div>
+
+  <!-- Master on/off -->
+  <div class="section">
+    <div class="row">
+      <span class="label">Enable filter</span>
+      <label class="switch">
+        <input type="checkbox" id="enabled">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Mode -->
+  <div class="section" id="modeSection">
+    <div class="row">
+      <span class="label">
+        Hide full tweet
+        <span class="hint" id="modeHint"></span>
+      </span>
+      <label class="switch">
+        <input type="checkbox" id="hideTweet">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- What to block -->
+  <div class="section" id="subSection">
+    <div class="row">
+      <span class="label sub">Photos</span>
+      <label class="switch">
+        <input type="checkbox" id="blockPhotos">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="row">
+      <span class="label sub">Videos</span>
+      <label class="switch">
+        <input type="checkbox" id="blockVideos">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="row">
+      <span class="label sub">GIFs</span>
+      <label class="switch">
+        <input type="checkbox" id="blockGifs">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
